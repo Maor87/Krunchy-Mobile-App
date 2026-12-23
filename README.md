@@ -12,6 +12,7 @@ This repository holds the test documentation for the project. Krunchy is an **An
 - [Project Goal](#project-goal)
 - [What Is Tested](#what-is-tested)
 - [Test Strategy](#test-strategy)
+- [Automated Tests](#automated-tests)
 - [Tools and Environment](#tools-and-environment)
 - [Credits](#credits)
 
@@ -67,6 +68,12 @@ Make sure Krunchy works well, feels easy to use, and **never loses a user's save
 
 - **Boundary Value Analysis (BVA):** for example password length, servings, number of scan pages, title length
 - **Equivalence Partitioning (EVP):** valid and invalid groups of input, such as correct and wrong emails, or recipe and non-recipe links
+
+---
+
+## Automated Tests
+
+The [`maestro`](maestro/) folder holds the Maestro regression tests for **TC-31**, which run on a real Samsung Galaxy A54. See [maestro/README.md](maestro/README.md) for what each test checks, the latest results, and how to run them.
 
 ---
 

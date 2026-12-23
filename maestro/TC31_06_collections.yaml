@@ -1,0 +1,20 @@
+# TC-31 regression: Collections. An empty name is refused, then a test collection is created.
+# (The test collection is deleted again in TC31_07_collection_menu.)
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn: "Collections"
+- tapOn:
+    point: "78%,8%"
+- assertVisible: "New collection"
+# Bad input: Save with an empty name must not create a collection
+- tapOn: "Save"
+- assertVisible: "Name"
+# Good input
+- tapOn: "Weeknight dinners"
+- inputText: "TC31 Test Collection"
+- hideKeyboard
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "TC31 Test Collection"
+    timeout: 10000

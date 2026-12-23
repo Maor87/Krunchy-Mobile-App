@@ -1,0 +1,57 @@
+# TC-31 regression: rename, share and delete the test collection from its settings.
+# Run after TC31_06_collections. Ends by deleting "TC31 Test Collection" (renamed "TC31 Renamed").
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn: "Collections"
+- extendedWaitUntil:
+    visible: "TC31 Test Collection"
+    timeout: 10000
+- tapOn: "TC31 Test Collection"
+- extendedWaitUntil:
+    visible: "0 recipes"
+    timeout: 10000
+# Note: if settings is opened too fast, Krunchy briefly shows the non-owner view
+# ("Leave collection"), so wait for the collection page to settle first.
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    point: "91%,7%"
+- assertVisible: "Collection settings"
+# Known issue found by this test: the first time settings opens, Krunchy shows the
+# non-owner view ("Leave collection") for the owner's own collection. Going back and
+# opening settings again shows the right view.
+- runFlow:
+    when:
+      visible: "Leave collection"
+    commands:
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - tapOn:
+          point: "91%,7%"
+# Safety check: only go on if this is our own collection (owners see "Save changes")
+- extendedWaitUntil:
+    visible: "Save changes"
+    timeout: 10000
+# Rename
+- tapOn: "TC31 Test Collection"
+- eraseText: 30
+- inputText: "TC31 Renamed"
+- hideKeyboard
+- tapOn: "Save changes"
+- assertVisible: "TC31 Renamed"
+# Share (open the phone's share menu, then close it)
+- tapOn: "Share link"
+- waitForAnimationToEnd:
+    timeout: 3000
+- pressKey: Back
+# Delete
+- tapOn: "Delete collection"
+# Confirm in the "Delete ...?" dialog (its button is the top "Delete collection")
+- tapOn:
+    text: "Delete collection"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 3000
+- assertNotVisible: "TC31 Renamed"
