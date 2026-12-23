@@ -1,0 +1,14 @@
+# TC-31 regression (bad input): "Paste the recipe" with empty text must not import anything.
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn:
+    point: "88%,86%"
+- assertVisible: "What are we cooking?"
+- tapOn: "Paste the recipe"
+- tapOn: "Import"
+- waitForAnimationToEnd:
+    timeout: 3000
+- assertNotVisible: "Cooking up your recipe"
+- assertVisible: "Paste the recipe"
+- pressKey: Back

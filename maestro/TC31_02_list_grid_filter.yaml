@@ -1,0 +1,13 @@
+# TC-31 regression: switch between List and Grid, use the category chips and open Filter.
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn: "Grid"
+- assertVisible: "Search recipes"
+- tapOn: "List"
+- assertVisible: "Search recipes"
+- tapOn: "Dinner"
+- tapOn: "All"
+- tapOn: "Filter"
+- pressKey: Back
+- assertVisible: "Search recipes"

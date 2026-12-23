@@ -1,0 +1,10 @@
+# TC-31 regression: the bottom tabs (Collections, Shopping, Shared, Recent) all open.
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn: "Collections"
+- tapOn: "Shopping"
+- tapOn: "Shared"
+- tapOn:
+    point: "13%,90%"
+- assertVisible: "Search recipes"

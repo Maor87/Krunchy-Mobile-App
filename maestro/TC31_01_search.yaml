@@ -1,0 +1,12 @@
+# TC-31 regression: Recent search finds a recipe by name, and shows nothing for a word with no match.
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn: "Search recipes"
+- inputText: "pasta"
+- assertVisible: ".*[Pp]asta.*"
+- eraseText: 20
+- inputText: "xyzxyz"
+- assertNotVisible: ".*[Pp]asta.*"
+- eraseText: 20
+- hideKeyboard

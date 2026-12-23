@@ -1,0 +1,30 @@
+# Helper flow (used by the other TC-31 tests): opens Krunchy from the phone's app search
+# and makes sure the Recent screen is showing.
+appId: com.krunchy.placeholder
+---
+- pressKey: Home
+- swipe:
+    direction: UP
+- tapOn: "Search"
+- inputText: "Krunchy"
+- tapOn:
+    text: "Krunchy"
+    below: "Searched apps"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 5000
+# Krunchy reopens where it was left. Go back until the bottom tab bar shows,
+# then tap the Recent tab (bottom left).
+- repeat:
+    while:
+      notVisible: "Shopping"
+    times: 4
+    commands:
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 2000
+- tapOn:
+    point: "13%,90%"
+- extendedWaitUntil:
+    visible: "Search recipes"
+    timeout: 15000

@@ -1,0 +1,14 @@
+# TC-31 regression: open a saved recipe and switch between Ingredients and Steps.
+appId: com.krunchy.placeholder
+---
+- runFlow: open_krunchy.yaml
+- tapOn:
+    text: ".*min.*"
+    index: 0
+- assertVisible: "Ingredients"
+- tapOn: "Steps"
+- assertVisible: "Steps"
+- tapOn: "Ingredients"
+- assertVisible: "Ingredients"
+- pressKey: Back
+- assertVisible: "Search recipes"
