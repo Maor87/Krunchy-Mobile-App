@@ -1,0 +1,27 @@
+meta {
+  name: 4 Recipes - not signed in
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipes?select=*
+  body: none
+  auth: none
+}
+
+tests {
+  test("Not signed in: no recipes are shown", function () {
+    const s = res.getStatus();
+    const b = res.getBody();
+    // Either access is refused, or the list comes back empty
+    expect(s === 401 || s === 403 || (s === 200 && Array.isArray(b) && b.length === 0)).to.equal(true);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-32 step 4. Only the apikey header is sent, with no access_token, so this is a person who is not signed in.
+}

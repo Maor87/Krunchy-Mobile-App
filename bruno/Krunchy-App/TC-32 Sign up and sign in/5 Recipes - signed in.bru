@@ -1,0 +1,29 @@
+meta {
+  name: 5 Recipes - signed in
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipes?select=*
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Signed in: recipes load", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-32 extra check: the access_token from step 2 really gives access (compare with step 4).
+}

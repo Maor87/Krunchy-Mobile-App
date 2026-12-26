@@ -1,0 +1,38 @@
+meta {
+  name: 1b Verify email code
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/v1/verify
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "signup",
+    "email": "{{email}}",
+    "token": "{{signupCode}}"
+  }
+}
+
+script:post-response {
+  if (res.getBody() && res.getBody().access_token) {
+    bru.setEnvVar("accessToken", res.getBody().access_token);
+  }
+}
+
+tests {
+  test("Email is confirmed", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  Only needed if step 1 gave no access_token. Put the 6 digit code from the email into {{signupCode}} first.
+}
