@@ -75,6 +75,8 @@ Make sure Krunchy works well, feels easy to use, and **never loses a user's save
 
 The [`maestro`](maestro/) folder holds the Maestro regression tests for **TC-31**, which run on a real Samsung Galaxy A54. See [maestro/README.md](maestro/README.md) for what each test checks, the latest results, and how to run them.
 
+The [`bruno`](bruno/) folder holds the Bruno API tests for **TC-32** (sign up, sign in and access requests), which run against the test server. See [bruno/README.md](bruno/README.md) for each request, the latest results, and how to run them.
+
 ---
 
 ## Tools and Environment

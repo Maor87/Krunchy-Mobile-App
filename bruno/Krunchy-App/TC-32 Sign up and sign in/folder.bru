@@ -1,0 +1,11 @@
+meta {
+  name: TC-32 Sign up and sign in
+  seq: 1
+}
+
+docs {
+  TC-32: the server answers correctly to sign up, sign in and access requests,
+  and every answer comes back in under 3 seconds (test server only).
+  Run one at a time, in order: 1 Sign up (once), 1b Verify (only if needed), 2 Sign in, 3 Wrong password, 4 Recipes not signed in, 5 Recipes signed in.
+  If requests start failing with 401, the token expired: run 2 Sign in again.
+}
