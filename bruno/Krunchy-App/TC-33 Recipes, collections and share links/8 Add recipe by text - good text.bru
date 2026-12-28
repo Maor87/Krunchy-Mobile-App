@@ -1,0 +1,43 @@
+meta {
+  name: 8 Add recipe by text - good text
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "pastedText": "Simple Tomato Pasta. Serves 2. Ingredients: 200 g spaghetti, 1 tbsp olive oil, 2 garlic cloves chopped, 400 g canned chopped tomatoes, 1 tsp salt, a few basil leaves. Steps: 1. Cook the spaghetti in salted water for 10 minutes. 2. Warm the oil in a pan and cook the garlic for 1 minute. 3. Add the tomatoes and salt and simmer for 10 minutes. 4. Drain the pasta, mix it with the sauce and top with basil.",
+    "primaryLanguage": "en"
+  }
+}
+
+script:post-response {
+  if (res.getBody() && res.getBody().recipeId) {
+    bru.setEnvVar("textRecipeId", res.getBody().recipeId);
+  }
+}
+
+tests {
+  test("A clean recipe is saved from text", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+    expect(res.getBody().recipeId).to.be.a("string");
+  });
+  test("Import answers in under 10 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(10000);
+  });
+}
+
+docs {
+  TC-33 step 2 (good text). Uses 1 AI credit. Saves {{textRecipeId}}, used for the edit and delete steps.
+}

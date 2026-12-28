@@ -1,0 +1,30 @@
+meta {
+  name: 15 Scan dog photo - c check status
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipe_scans?id=eq.{{scanIdDog}}&select=status,error_code,recipe_ids
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Scan finished and found no recipe", function () {
+    const row = (res.getBody() || [])[0] || {};
+    expect(["done", "failed"]).to.include(row.status);
+    expect((row.recipe_ids || []).length).to.equal(0);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 3 (dog photo). Send again every few seconds until status is done or failed (no AI credits used).
+}

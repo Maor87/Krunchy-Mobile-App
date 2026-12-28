@@ -1,0 +1,47 @@
+meta {
+  name: 22 Collection - create
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/rest/v1/collections
+  body: json
+  auth: bearer
+}
+
+headers {
+  Prefer: return=representation
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "owner_id": "{{userId}}",
+    "name": "TC33 Test Collection"
+  }
+}
+
+script:post-response {
+  const row = (res.getBody() || [])[0];
+  if (row && row.id) {
+    bru.setEnvVar("collectionId", row.id);
+  }
+}
+
+tests {
+  test("Collection created", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect((res.getBody() || [])[0].name).to.equal("TC33 Test Collection");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 5 (create). Saves {{collectionId}}.
+}

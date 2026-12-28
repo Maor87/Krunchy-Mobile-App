@@ -1,0 +1,43 @@
+meta {
+  name: 1 Import recipe - good link
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "url": "{{recipeUrl}}",
+    "primaryLanguage": "en"
+  }
+}
+
+script:post-response {
+  if (res.getBody() && res.getBody().recipeId) {
+    bru.setEnvVar("recipeId", res.getBody().recipeId);
+  }
+}
+
+tests {
+  test("A clean recipe is saved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+    expect(res.getBody().recipeId).to.be.a("string");
+  });
+  test("Import answers in under 10 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(10000);
+  });
+}
+
+docs {
+  TC-33 step 1 (good link). Uses 1 AI credit. Saves {{recipeId}} for the next requests.
+}

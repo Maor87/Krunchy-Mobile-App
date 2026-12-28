@@ -1,0 +1,37 @@
+meta {
+  name: 2 Import recipe - link that is not a recipe
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "url": "https://www.google.com",
+    "primaryLanguage": "en"
+  }
+}
+
+
+tests {
+  test("A clear error comes back, nothing is saved", function () {
+    const b = res.getBody() || {};
+    expect(res.getStatus() >= 400 || b.success === false).to.equal(true);
+  });
+  test("Import answers in under 10 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(10000);
+  });
+}
+
+docs {
+  TC-33 step 1 (link that is not a recipe). May use 1 AI credit.
+}

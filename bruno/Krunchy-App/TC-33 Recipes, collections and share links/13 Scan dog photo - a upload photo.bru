@@ -1,0 +1,46 @@
+meta {
+  name: 13 Scan dog photo - a upload photo
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/storage/v1/object/recipe-scans/{{userId}}/{{scanIdDog}}/1.jpg
+  body: file
+  auth: bearer
+}
+
+headers {
+  Content-Type: image/jpeg
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:file {
+  file: @file(photos/dog.jpg) @contentType(image/jpeg)
+}
+
+script:pre-request {
+  function newId() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+  bru.setEnvVar("scanIdDog", newId());
+}
+
+tests {
+  test("Photo uploaded", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 3 (dog photo). Put the photo at photos/dog.jpg inside the collection folder first. Makes a new scan id each time.
+}

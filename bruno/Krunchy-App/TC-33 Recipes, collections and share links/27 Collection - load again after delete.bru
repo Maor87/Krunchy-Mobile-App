@@ -1,0 +1,29 @@
+meta {
+  name: 27 Collection - load again after delete
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/collections?id=eq.{{collectionId}}&select=id
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Collection is gone", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.have.length(0);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 5 (load again after the delete).
+}

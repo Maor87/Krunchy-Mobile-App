@@ -1,0 +1,39 @@
+meta {
+  name: 16 Edit recipe - change title
+  type: http
+  seq: 16
+}
+
+patch {
+  url: {{baseUrl}}/rest/v1/recipe_translations?recipe_id=eq.{{textRecipeId}}&language_code=eq.en
+  body: json
+  auth: bearer
+}
+
+headers {
+  Prefer: return=representation
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "title": "TC33 Edited Tomato Pasta"
+  }
+}
+
+tests {
+  test("Title changed", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect((res.getBody() || [])[0].title).to.equal("TC33 Edited Tomato Pasta");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 4 (edit). Changes the title of the recipe added by text.
+}
