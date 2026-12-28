@@ -1,0 +1,39 @@
+meta {
+  name: 4 Get my recipes
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipes?select=*
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:post-response {
+  // If recipeId was lost (Bruno restarted), find the recipe imported from recipeUrl
+  const list = res.getBody() || [];
+  const found = list.find(function (r) { return r.original_url === bru.getEnvVar("recipeUrl"); });
+  if (found && !bru.getEnvVar("recipeId")) {
+    bru.setEnvVar("recipeId", found.id);
+  }
+}
+
+tests {
+  test("The new recipe is in the list", function () {
+    expect(res.getStatus()).to.equal(200);
+    const ids = (res.getBody() || []).map(function (r) { return r.id; });
+    expect(ids).to.include(bru.getEnvVar("recipeId"));
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 4 (load the recipe again). Only recipes you have access to should come back.
+}

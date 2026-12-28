@@ -1,0 +1,31 @@
+meta {
+  name: 6 Get my collections
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/collections?select=*
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+
+
+tests {
+  test("Collections load", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 5 (Collections). Create, rename and delete need routes from Eden.
+}

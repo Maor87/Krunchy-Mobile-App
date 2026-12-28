@@ -1,0 +1,38 @@
+meta {
+  name: 5 Import same link again
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "url": "{{recipeUrl}}",
+    "primaryLanguage": "en"
+  }
+}
+
+
+tests {
+  test("Same recipe, not a second copy", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().recipeId).to.equal(bru.getEnvVar("recipeId"));
+    expect(res.getBody().alreadySaved).to.equal(true);
+  });
+  test("Import answers in under 10 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(10000);
+  });
+}
+
+docs {
+  Eden check: importing the same link again returns the same recipeId with alreadySaved: true.
+}

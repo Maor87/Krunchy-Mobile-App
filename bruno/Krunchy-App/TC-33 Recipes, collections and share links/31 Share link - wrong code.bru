@@ -1,0 +1,34 @@
+meta {
+  name: 31 Share link - wrong code
+  type: http
+  seq: 31
+}
+
+post {
+  url: {{baseUrl}}/rest/v1/rpc/resolve_share_link
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "p_code": "WRONGCODE1"
+  }
+}
+
+tests {
+  test("Wrong code gives link_off", function () {
+    expect(JSON.stringify(res.getBody())).to.include("link_off");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 6 (wrong code). Should return the error link_off.
+}

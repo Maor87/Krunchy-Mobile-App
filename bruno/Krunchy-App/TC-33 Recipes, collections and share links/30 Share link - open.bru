@@ -1,0 +1,35 @@
+meta {
+  name: 30 Share link - open
+  type: http
+  seq: 30
+}
+
+post {
+  url: {{baseUrl}}/rest/v1/rpc/resolve_share_link
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "p_code": "{{shareCode}}"
+  }
+}
+
+tests {
+  test("The right recipe comes back", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(JSON.stringify(res.getBody())).to.include(bru.getEnvVar("recipeId"));
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 6. Opens the shared link and checks it points to the same recipe.
+}

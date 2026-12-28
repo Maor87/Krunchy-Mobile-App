@@ -1,0 +1,28 @@
+meta {
+  name: 26 Collection - delete
+  type: http
+  seq: 26
+}
+
+delete {
+  url: {{baseUrl}}/rest/v1/collections?id=eq.{{collectionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Delete accepted", function () {
+    expect(res.getStatus()).to.be.below(300);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 5 (delete). Deletes only the test collection; the recipe stays.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: 19 Load recipe again - servings after edit
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipes?id=eq.{{textRecipeId}}&select=servings
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("New servings are saved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect((res.getBody() || [])[0].servings).to.equal(6);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 4 (load again after the edit).
+}

@@ -1,0 +1,44 @@
+meta {
+  name: 29 Share link - create
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{baseUrl}}/rest/v1/rpc/get_or_create_share_link
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "p_kind": "recipe",
+    "p_id": "{{recipeId}}"
+  }
+}
+
+script:post-response {
+  let b = res.getBody();
+  if (b && typeof b === "object" && !Array.isArray(b)) { b = b.code || b.p_code || b.share_code || b; }
+  if (typeof b === "string") {
+    bru.setEnvVar("shareCode", b);
+  }
+}
+
+tests {
+  test("A 10 character code comes back", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(bru.getEnvVar("shareCode")).to.have.length(10);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 6. Makes a share code for the recipe from request 1. Saves {{shareCode}}.
+}

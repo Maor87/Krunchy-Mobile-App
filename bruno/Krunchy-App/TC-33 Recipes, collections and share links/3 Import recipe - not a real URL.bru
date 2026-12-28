@@ -1,0 +1,36 @@
+meta {
+  name: 3 Import recipe - not a real URL
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "url": "hello world",
+    "primaryLanguage": "en"
+  }
+}
+
+
+tests {
+  test("Refused with 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 bad input (Eden: a link that is not a real URL returns 400).
+}

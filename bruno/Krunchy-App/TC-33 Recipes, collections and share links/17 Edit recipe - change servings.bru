@@ -1,0 +1,39 @@
+meta {
+  name: 17 Edit recipe - change servings
+  type: http
+  seq: 17
+}
+
+patch {
+  url: {{baseUrl}}/rest/v1/recipes?id=eq.{{textRecipeId}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Prefer: return=representation
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "servings": 6
+  }
+}
+
+tests {
+  test("Servings changed", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect((res.getBody() || [])[0].servings).to.equal(6);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 4 (edit).
+}

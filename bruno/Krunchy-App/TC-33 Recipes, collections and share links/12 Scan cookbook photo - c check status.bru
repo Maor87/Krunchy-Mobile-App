@@ -1,0 +1,30 @@
+meta {
+  name: 12 Scan cookbook photo - c check status
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipe_scans?id=eq.{{scanIdCookbook}}&select=status,error_code,recipe_ids
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Scan finished and found a recipe", function () {
+    const row = (res.getBody() || [])[0] || {};
+    expect(row.status).to.equal("done");
+    expect((row.recipe_ids || []).length).to.be.above(0);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 3 (cookbook photo). Send again every few seconds until status is done or failed (no AI credits used).
+}

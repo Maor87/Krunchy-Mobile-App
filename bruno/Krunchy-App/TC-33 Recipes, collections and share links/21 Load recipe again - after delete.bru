@@ -1,0 +1,29 @@
+meta {
+  name: 21 Load recipe again - after delete
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipes?id=eq.{{textRecipeId}}&select=id
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("Recipe is gone", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.have.length(0);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 4 (load again after the delete).
+}

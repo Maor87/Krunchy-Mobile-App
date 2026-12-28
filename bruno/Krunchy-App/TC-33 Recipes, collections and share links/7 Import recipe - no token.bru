@@ -1,0 +1,33 @@
+meta {
+  name: 7 Import recipe - no token
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: none
+}
+
+
+body:json {
+  {
+    "url": "{{recipeUrl}}",
+    "primaryLanguage": "en"
+  }
+}
+
+
+tests {
+  test("Refused with 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  Eden negative test: no access_token returns 401. No credit is used because it is refused.
+}

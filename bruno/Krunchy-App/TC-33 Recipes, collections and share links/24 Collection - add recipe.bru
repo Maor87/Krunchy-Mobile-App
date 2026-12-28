@@ -1,0 +1,39 @@
+meta {
+  name: 24 Collection - add recipe
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/rest/v1/collection_recipes
+  body: json
+  auth: bearer
+}
+
+headers {
+  Prefer: return=representation
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "collection_id": "{{collectionId}}",
+    "recipe_id": "{{recipeId}}"
+  }
+}
+
+tests {
+  test("Recipe added to the collection", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 5 (add a recipe). Adds the recipe from request 1.
+}

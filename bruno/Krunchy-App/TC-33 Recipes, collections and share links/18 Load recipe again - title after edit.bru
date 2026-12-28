@@ -1,0 +1,29 @@
+meta {
+  name: 18 Load recipe again - title after edit
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/rest/v1/recipe_translations?recipe_id=eq.{{textRecipeId}}&language_code=eq.en&select=title
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("New title is saved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect((res.getBody() || [])[0].title).to.equal("TC33 Edited Tomato Pasta");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 4 (load again after the edit).
+}

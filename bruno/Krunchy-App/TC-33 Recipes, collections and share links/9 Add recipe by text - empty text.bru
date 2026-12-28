@@ -1,0 +1,37 @@
+meta {
+  name: 9 Add recipe by text - empty text
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/extract-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "pastedText": "",
+    "primaryLanguage": "en"
+  }
+}
+
+tests {
+  test("Empty text is refused with a clear error", function () {
+    const b = res.getBody() || {};
+    expect(res.getStatus() >= 400 || b.success === false).to.equal(true);
+    expect(b.error).to.be.a("string");
+  });
+  test("Answer comes back in under 3 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(3000);
+  });
+}
+
+docs {
+  TC-33 step 2 (empty text). Should be refused before any AI is used.
+}

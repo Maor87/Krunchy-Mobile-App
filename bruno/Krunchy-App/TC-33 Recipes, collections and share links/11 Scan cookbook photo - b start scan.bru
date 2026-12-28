@@ -1,0 +1,34 @@
+meta {
+  name: 11 Scan cookbook photo - b start scan
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/functions/v1/scan-recipe
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "pages": ["{{userId}}/{{scanIdCookbook}}/1.jpg"]
+  }
+}
+
+tests {
+  test("Scan started", function () {
+    expect(res.getStatus()).to.be.below(300);
+  });
+  test("Import answers in under 10 seconds", function () {
+    expect(res.getResponseTime()).to.be.below(10000);
+  });
+}
+
+docs {
+  TC-33 step 3 (cookbook photo). Uses AI credits: send once only.
+}
